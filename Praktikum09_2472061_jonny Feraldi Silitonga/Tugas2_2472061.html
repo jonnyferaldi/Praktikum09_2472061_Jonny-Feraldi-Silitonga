@@ -1,0 +1,137 @@
+<!-- [2472061] - [Jonny Feraldi Silitonga] -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Umur - [2472061]</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+
+    <style>
+
+        body{
+            background-color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .umur-card{
+            width: 500px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .card-body{
+            padding: 40px;
+        }
+
+        h2{
+            font-weight: bold;
+        }
+
+        #hasil{
+            font-size: 20px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+        <div class="card umur-card shadow">
+
+            <div class="card-body">
+
+                <h2 class="text-center mb-4">
+                    Pemeriksaan Umur
+                </h2>
+
+                <label class="form-label">
+                    Masukkan Umur:
+                </label>
+
+                <input
+                    type="number"
+                    id="umur"
+                    class="form-control mb-3"
+                    placeholder="Masukkan umur anda"
+                >
+
+                <button
+                    class="btn btn-primary w-100"
+                    onclick="periksaUmur()"
+                >
+                    Periksa
+                </button>
+
+                <div
+                    id="hasil"
+                    class="text-center mt-4 fw-bold"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        function periksaUmur(){
+
+            let umur = document.getElementById("umur").value;
+            let hasil = document.getElementById("hasil");
+
+            umur = Number(umur);
+
+            // umur <= 0
+            if(umur <= 0){
+
+                hasil.innerHTML = "Masa umurnya 0 atau dibawah 0 sih!";
+                hasil.style.color = "red";
+            }
+
+            // umur 1 - 17
+            else if(umur >= 1 && umur <= 17){
+
+                hasil.innerHTML = "Kamu masih di bawah umur!";
+                hasil.style.color = "blue";
+            }
+
+            // umur >= 110
+            else if(umur >= 110){
+
+                hasil.innerHTML = "Bisa sih tapi yang serius donk!";
+                hasil.style.color = "red";
+            }
+
+            // umur 60 - 109
+            else if(umur >= 60 && umur <= 109){
+
+                hasil.innerHTML = "Kamu sudah lansia!";
+                hasil.style.color = "orange";
+            }
+
+            // umur 18 - 59
+            else if(umur >= 18 && umur <= 59){
+
+                hasil.innerHTML = "Kamu sudah dewasa!";
+                hasil.style.color = "green";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!-- [2472061] - [Jonny Feraldi Silitonga] -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game - [2472061]</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        .container{
+            width: 650px;
+            height: 450px;
+            border: 2px solid #4aa3ff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .score{
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .arena{
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hand{
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .buttons{
+            display: flex;
+            gap: 10px;
+        }
+
+        button{
+            width: 50px;
+            height: 50px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            background: #f2f2f2;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #dcdcdc;
+        }
+
+        .result{
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Score -->
+        <div class="score">
+            <span id="playerScore">0</span>
+            -
+            <span id="botScore">0</span>
+        </div>
+
+        <!-- Gambar -->
+        <div class="arena">
+
+            <img id="playerImg"
+            class="hand"
+            src="rock.png"
+            alt="player">
+
+            <img id="botImg"
+            class="hand"
+            src="rock.png"
+            alt="bot">
+
+        </div>
+
+        <!-- Tombol -->
+        <div class="buttons">
+
+            <button onclick="play('rock')">
+                ✊
+            </button>
+
+            <button onclick="play('paper')">
+                ✋
+            </button>
+
+            <button onclick="play('scissors')">
+                ✌️
+            </button>
+
+        </div>
+
+        <!-- Hasil -->
+        <div class="result" id="resultText">
+            PILIH GAMBAR
+        </div>
+
+    </div>
+
+    <script>
+
+        let playerScore = 0;
+        let botScore = 0;
+
+        const pilihan = [
+            "rock",
+            "paper",
+            "scissors"
+        ];
+
+        const gambar = {
+
+            rock: "rock.png",
+
+            paper: "paper.png",
+
+            scissors: "scissors.png"
+
+        };
+
+        function play(playerChoice){
+
+            let random =
+            Math.floor(Math.random() * 3);
+
+            let botChoice =
+            pilihan[random];
+
+            // Ganti gambar player
+            document.getElementById("playerImg").src =
+            gambar[playerChoice];
+
+            // Ganti gambar bot
+            document.getElementById("botImg").src =
+            gambar[botChoice];
+
+            let hasil = "";
+
+            // Draw
+            if(playerChoice == botChoice){
+
+                hasil = "DRAW!";
+
+            }
+
+            // Player menang
+            else if(
+
+                (playerChoice == "rock" &&
+                botChoice == "scissors")
+
+                ||
+
+                (playerChoice == "paper" &&
+                botChoice == "rock")
+
+                ||
+
+                (playerChoice == "scissors" &&
+                botChoice == "paper")
+
+            ){
+
+                hasil = "PLAYER WIN!";
+                playerScore++;
+
+            }
+
+            // Bot menang
+            else{
+
+                hasil = "BOT WIN!";
+                botScore++;
+
+            }
+
+            // Tampilkan hasil
+            document.getElementById("resultText")
+            .innerHTML = hasil;
+
+            // Update score
+            document.getElementById("playerScore")
+            .innerHTML = playerScore;
+
+            document.getElementById("botScore")
+            .innerHTML = botScore;
+
+        }
+
+    </script>
+
+</body>
+</html>

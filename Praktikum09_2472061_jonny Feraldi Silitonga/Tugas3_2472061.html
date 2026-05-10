@@ -1,0 +1,235 @@
+<!---[2472061] - [Jonny Feraldi Silitonga] -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changer - [2472061]</title>
+    
+    <style>
+        /* --- CSS INTERNAL --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+
+        header, footer {
+            background-color: #ffffff;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        header h1 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        #content {
+            padding: 20px;
+        }
+
+        /* Layout 3 Kotak */
+        .container-kotak {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .kotak {
+            width: 250px;
+            height: 150px;
+            border: 2px solid #333;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .input-group {
+            margin-top: 10px;
+        }
+
+        .input-group input {
+            font-size: 11px;
+            width: 100px;
+        }
+
+        .input-group button {
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* Panel Konfigurasi */
+        .config-panel {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        table {
+            margin: auto;
+        }
+
+        table td {
+            padding: 5px 15px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        select {
+            width: 100%;
+        }
+
+        #statusMsg {
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+            height: 20px; /* Menjaga layout tetap stabil */
+        }
+
+        footer {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Format Changer</h1>
+    </header>
+
+    <main id="content">
+        <div class="container-kotak">
+            <div id="kotak1" class="kotak">
+                <h2 id="text1">Kotak 1</h2>
+                <div class="input-group">
+                    <input type="text" id="input1" placeholder="Ketik sesuatu...">
+                    <button onclick="ubahTeks(1)">Ganti</button>
+                </div>
+            </div>
+
+            <div id="kotak2" class="kotak">
+                <h2 id="text2">Kotak 2</h2>
+                <div class="input-group">
+                    <input type="text" id="input2" placeholder="Ketik sesuatu...">
+                    <button onclick="ubahTeks(2)">Ganti</button>
+                </div>
+            </div>
+
+            <div id="kotak3" class="kotak">
+                <h2 id="text3">Kotak 3</h2>
+                <div class="input-group">
+                    <input type="text" id="input3" placeholder="Ketik sesuatu...">
+                    <button onclick="ubahTeks(3)">Ganti</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="config-panel">
+            <h3>Konfigurasi Warna</h3>
+            <table>
+                <tr>
+                    <td>Warna Latar Kotak 1:</td>
+                    <td>Warna Tulisan Kotak 2:</td>
+                </tr>
+                <tr>
+                    <td>
+                        <select id="selBg1">
+                            <option value="White">Putih</option>
+                            <option value="Red">Merah</option>
+                            <option value="Blue">Biru</option>
+                            <option value="Green">Hijau</option>
+                            <option value="Yellow">Kuning</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select id="selTxt2">
+                            <option value="Black">Hitam</option>
+                            <option value="Red">Merah</option>
+                            <option value="Blue">Biru</option>
+                            <option value="Green">Hijau</option>
+                            <option value="Yellow">Kuning</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Latar Kotak 3:</td>
+                    <td>Teks Kotak 3:</td>
+                </tr>
+                <tr>
+                    <td>
+                        <select id="selBg3">
+                            <option value="White">Putih</option>
+                            <option value="Red">Merah</option>
+                            <option value="Blue">Biru</option>
+                            <option value="Green">Hijau</option>
+                            <option value="Yellow">Kuning</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select id="selTxt3">
+                            <option value="Black">Hitam</option>
+                            <option value="Red">Merah</option>
+                            <option value="Blue">Biru</option>
+                            <option value="Green">Hijau</option>
+                            <option value="Yellow">Kuning</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <br>
+            <button onclick="terapkanWarna()">Terapkan Warna</button>
+            <p id="statusMsg"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 [2472061] - [Jonny Feraldi Silitonga]. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+        
+        // Fungsi utama untuk mengubah warna
+        function terapkanWarna() {
+            // Ambil value menggunakan document.getElementById()
+            const warnaBg1 = document.getElementById('selBg1').value;
+            const warnaTxt2 = document.getElementById('selTxt2').value;
+            const warnaBg3 = document.getElementById('selBg3').value;
+            const warnaTxt3 = document.getElementById('selTxt3').value;
+
+            // Terapkan perubahan warna
+            document.getElementById('kotak1').style.backgroundColor = warnaBg1;
+            document.getElementById('text2').style.color = warnaTxt2;
+            document.getElementById('kotak3').style.backgroundColor = warnaBg3;
+            document.getElementById('text3').style.color = warnaTxt3;
+
+            // Tampilkan pesan berhasil
+            document.getElementById('statusMsg').innerText = "Warna Berhasil Diperbarui!";
+        }
+
+        // Fungsi Bonus: Mengubah teks kotak berdasarkan input
+        function ubahTeks(nomor) {
+            const inputVal = document.getElementById('input' + nomor).value;
+            const targetText = document.getElementById('text' + nomor);
+
+            // Logika if else untuk validasi input kosong
+            if (inputVal.trim() === "") {
+                alert("Silakan ketik sesuatu terlebih dahulu!");
+            } else {
+                // Mengubah teks menggunakan innerText
+                targetText.innerText = inputVal;
+            }
+        }
+    </script>
+</body>
+</html>
